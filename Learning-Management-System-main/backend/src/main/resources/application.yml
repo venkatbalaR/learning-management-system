@@ -7,6 +7,12 @@ spring:
     url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/learning_management?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
     username: ${SPRING_DATASOURCE_USERNAME:root}
     password: ${SPRING_DATASOURCE_PASSWORD:123456789}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 600000   # 10 minutes
+      connection-timeout: 30000  # 30 seconds
+      max-lifetime: 1800000  # 30 minutes
 
   jpa:
     generate-ddl: true
@@ -52,8 +58,6 @@ management:
       show-details: always
 
 # Storage Configuration
-# Options: s3, uploadcare, firebase
-# Default: uploadcare (doesn't require credentials for basic setup)
 storage:
   provider: ${STORAGE_PROVIDER:uploadcare}
 
